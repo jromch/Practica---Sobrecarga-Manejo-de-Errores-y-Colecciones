@@ -1,0 +1,37 @@
+package numeroNegativoExcepcion;
+
+import java.util.Scanner;
+
+//Excepción personalizada
+class NumeroNegativoExcepcion extends Excepcion 
+{
+ public NumeroNegativoExcepcion(String mensaje) 
+ {
+     super(mensaje);
+ }
+}
+
+public class ManejoExcepciones {
+ public static void main(String[] args) {
+     Scanner sc = new Scanner(System.in);
+     System.out.print("Ingrese un número entero: ");
+
+     try {
+         String entrada = sc.nextLine();
+         int numero = Integer.parseInt(entrada);
+
+         if (numero < 0) {
+             throw new NumeroNegativoException("Error: El número no puede ser negativo.");
+         }
+
+         System.out.println("Número ingresado correctamente: " + numero);
+
+     } catch (NumberFormatExcepcion e) {
+         System.out.println("Error: Debe ingresar un valor numérico entero.");
+     } catch (NumeroNegativoException e) {
+         System.out.println(e.getMessage());
+     } finally {
+         sc.close();
+     }
+ }
+}
